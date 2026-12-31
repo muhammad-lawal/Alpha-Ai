@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALPAH AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: white;
+}
+header {
+  padding: 22px;
+  background: #101f35;
+  text-align: center;
+}
+header h1 { color: #35d9ff; margin: 0; }
+header p { color: #b5c7d9; }
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 15px;
+}
+#chat {
+  height: 55vh;
+  overflow-y: auto;
+  background: #102039;
+  border-radius: 15px;
+  padding: 15px;
+}
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  line-height: 1.5;
+}
+.bot { background: #1c3855; }
+.user { background: #075b79; text-align: right; }
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+button {
+  background: #12bde8;
+  color: #07111f;
+  border: none;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.features {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.features button { flex: 1; }
+footer {
+  text-align: center;
+  color: #91a4b9;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>✦ ALPAH AI</h1>
+  <p>Your smart digital assistant</p>
+</header>
+
+<main>
+  <div id="chat">
+    <div class="message bot">
+      Hello! Welcome to ALPAH AI. 👋<br>
+      Sannu! Ina maraba da kai.<br><br>
+      I am your digital assistant. You can type in English or Hausa.
+      How can I help you today?
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="message" placeholder="Ask ALPAH anything...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <div class="features">
+    <button onclick="quick('Help me learn')">Learn</button>
+    <button onclick="quick('Help me with my phone settings')">Phone help</button>
+    <button onclick="quick('Ina bukatar taimako')">Hausa</button>
+  </div>
+</main>
+
+<footer>
+  ALPAH AI © 2026 | Built for the future
+</footer>
+
+<script>
+function addMessage(text, type) {
+  const chat = document.getElementById("chat");
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById("message");
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    addMessage(
+      "Thanks for asking ALPAH AI! This is the first demo version. A real AI connection is still needed for intelligent answers and Hausa/English voice conversations.",
+      "bot"
+    );
+  }, 500);
+}
+
+function quick(text) {
+  document.getElementById("message").value = text;
+  sendMessage();
+}
+
+document.getElementById("message").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+</body>
+</html>
